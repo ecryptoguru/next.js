@@ -2312,7 +2312,9 @@ export default async function getBaseWebpackConfig(
 
   webpack5Config.experiments = {
     layers: true,
-    cacheUnaffected: true,
+    // cacheUnaffected keeps ModuleGraph references from earlier compilations in
+    // module mem caches, which leaks every dev compilation (#103755).
+    cacheUnaffected: !dev,
     buildHttp: Array.isArray(config.experimental.urlImports)
       ? {
           allowedUris: config.experimental.urlImports,
