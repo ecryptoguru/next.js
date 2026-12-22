@@ -10,12 +10,14 @@ const CACHE_BUSTING_SEARCH_PARAM_DIGEST_BYTES = 12
 const textEncoder = new TextEncoder()
 
 function encodeCacheBustingSearchParam(bytes: Uint8Array): string {
-  let binary = ''
+  // Hex keeps the param alphanumeric so it cannot contain `--`, which some WAFs
+  // treat as a SQL comment.
+  let encoded = ''
   for (let i = 0; i < bytes.length; i++) {
-    binary += String.fromCharCode(bytes[i])
+    encoded += bytes[i].toString(16).padStart(2, '0')
   }
 
-  return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')
+  return encoded
 }
 
 function normalizeCacheBustingInput(

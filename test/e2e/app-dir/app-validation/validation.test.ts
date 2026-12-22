@@ -70,8 +70,12 @@ describe('app dir - validation', () => {
       '/pcsta0'
     )
 
-    expect(fullRequestHash).toHaveLength(16)
-    expect(prefetchRequestHash).toHaveLength(16)
+    expect(fullRequestHash).toHaveLength(24)
+    expect(prefetchRequestHash).toHaveLength(24)
+    expect(fullRequestHash).toMatch(/^[0-9a-f]+$/)
+    expect(prefetchRequestHash).toMatch(/^[0-9a-f]+$/)
+    expect(fullRequestHash).not.toContain('--')
+    expect(prefetchRequestHash).not.toContain('--')
     expect(fullRequestHash).not.toBe(prefetchRequestHash)
   })
 
